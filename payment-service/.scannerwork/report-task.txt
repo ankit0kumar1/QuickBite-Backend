@@ -1,0 +1,6 @@
+projectKey=quickbite-payment-service
+serverUrl=http://localhost:9000
+serverVersion=26.4.0.121862
+dashboardUrl=http://localhost:9000/dashboard?id=quickbite-payment-service
+ceTaskId=66be6260-37a9-40c6-932e-af40dd3ac31e
+ceTaskUrl=http://localhost:9000/api/ce/task?id=66be6260-37a9-40c6-932e-af40dd3ac31e
