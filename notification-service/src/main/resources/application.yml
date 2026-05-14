@@ -1,0 +1,59 @@
+server:
+  port: ${NOTIFICATION_SERVER_PORT}
+
+spring:
+  config:
+    import: optional:file:.env[.properties],optional:file:../.env[.properties],optional:file:quickbite-backend/.env[.properties]
+
+  application:
+    name: notification-service
+
+  datasource:
+    url: ${NOTIFICATION_DATASOURCE_URL}
+    username: ${NOTIFICATION_DATASOURCE_USERNAME}
+    password: ${NOTIFICATION_DATASOURCE_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+
+  # RabbitMQ connection settings
+  rabbitmq:
+    host: ${RABBITMQ_HOST}
+    port: ${RABBITMQ_PORT}
+    username: ${RABBITMQ_USERNAME}
+    password: ${RABBITMQ_PASSWORD}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_DEFAULT_ZONE}
+  instance:
+    prefer-ip-address: true
+
+# Custom RabbitMQ properties for Service Logic
+rabbitmq:
+  exchange: ${RABBITMQ_EXCHANGE}
+  queue: ${RABBITMQ_NOTIFICATION_QUEUE}
+  routing-key: ${RABBITMQ_ORDER_ROUTING_KEY}
+  delivery-queue: ${RABBITMQ_DELIVERY_QUEUE}
+  delivery-routing-key: ${RABBITMQ_DELIVERY_ROUTING_KEY}
+
+logging:
+  level:
+    com.quickbite.notification: DEBUG
+    org.springframework.amqp: DEBUG
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+    tagsSorter: alpha

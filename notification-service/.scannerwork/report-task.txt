@@ -1,0 +1,6 @@
+projectKey=quickbite-notification-service
+serverUrl=http://localhost:9000
+serverVersion=26.4.0.121862
+dashboardUrl=http://localhost:9000/dashboard?id=quickbite-notification-service
+ceTaskId=be0b6ac9-8925-4a51-b43c-f693d47a80df
+ceTaskUrl=http://localhost:9000/api/ce/task?id=be0b6ac9-8925-4a51-b43c-f693d47a80df
