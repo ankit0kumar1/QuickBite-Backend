@@ -1,0 +1,6 @@
+projectKey=quickbite-cart-service
+serverUrl=http://localhost:9000
+serverVersion=26.4.0.121862
+dashboardUrl=http://localhost:9000/dashboard?id=quickbite-cart-service
+ceTaskId=e4add48c-eb51-455a-a74a-71949e6c8be1
+ceTaskUrl=http://localhost:9000/api/ce/task?id=e4add48c-eb51-455a-a74a-71949e6c8be1
