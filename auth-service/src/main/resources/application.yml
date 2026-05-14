@@ -1,0 +1,81 @@
+# auth-service/src/main/resources/application.yml
+
+server:
+  port: ${AUTH_SERVER_PORT}
+  forward-headers-strategy: framework
+
+spring:
+  config:
+    import: optional:file:.env[.properties],optional:file:../.env[.properties],optional:file:quickbite-backend/.env[.properties]
+
+  application:
+    name: auth-service
+
+  datasource:
+    url: ${AUTH_DATASOURCE_URL}
+    username: ${AUTH_DATASOURCE_USERNAME}
+    password: ${AUTH_DATASOURCE_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${QUICKBITE_MAIL_USERNAME:}
+    password: ${QUICKBITE_MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+            scope:
+              - email
+              - profile
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_DEFAULT_ZONE}
+  instance:
+    prefer-ip-address: true
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: ${JWT_EXPIRATION}
+
+quickbite:
+  frontend:
+    reset-password-url: ${QUICKBITE_FRONTEND_RESET_PASSWORD_URL}
+  mail:
+    password-reset:
+      enabled: ${QUICKBITE_PASSWORD_RESET_MAIL_ENABLED:false}
+
+logging:
+  level:
+    org.springframework.security: DEBUG 
+    org.springframework.web: DEBUG
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+    tagsSorter: alpha

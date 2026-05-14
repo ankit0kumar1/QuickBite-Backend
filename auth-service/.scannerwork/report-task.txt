@@ -1,0 +1,6 @@
+projectKey=quickbite-auth-service
+serverUrl=http://localhost:9000
+serverVersion=26.4.0.121862
+dashboardUrl=http://localhost:9000/dashboard?id=quickbite-auth-service
+ceTaskId=22b6b6df-2226-48e5-a17f-2db5563a7489
+ceTaskUrl=http://localhost:9000/api/ce/task?id=22b6b6df-2226-48e5-a17f-2db5563a7489
