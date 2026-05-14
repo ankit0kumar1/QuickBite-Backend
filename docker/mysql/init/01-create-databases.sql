@@ -1,0 +1,9 @@
+CREATE DATABASE IF NOT EXISTS quickbite_auth;
+CREATE DATABASE IF NOT EXISTS quickbite_restaurant;
+CREATE DATABASE IF NOT EXISTS quickbite_menu;
+CREATE DATABASE IF NOT EXISTS quickbite_cart;
+CREATE DATABASE IF NOT EXISTS quickbite_orders;
+CREATE DATABASE IF NOT EXISTS quickbite_reviews;
+CREATE DATABASE IF NOT EXISTS quickbite_payments;
+CREATE DATABASE IF NOT EXISTS quickbite_notification;
+CREATE DATABASE IF NOT EXISTS quickbite_delivery;
