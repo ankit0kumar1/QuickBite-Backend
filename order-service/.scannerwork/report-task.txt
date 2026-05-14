@@ -1,0 +1,6 @@
+projectKey=quickbite-order-service
+serverUrl=http://localhost:9000
+serverVersion=26.4.0.121862
+dashboardUrl=http://localhost:9000/dashboard?id=quickbite-order-service
+ceTaskId=c271b35f-f2c9-4bb6-95e9-82c5423419bb
+ceTaskUrl=http://localhost:9000/api/ce/task?id=c271b35f-f2c9-4bb6-95e9-82c5423419bb
