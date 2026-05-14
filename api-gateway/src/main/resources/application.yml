@@ -1,0 +1,113 @@
+server:
+  port: ${API_GATEWAY_SERVER_PORT}
+
+spring:
+  config:
+    import: optional:file:.env[.properties],optional:file:../.env[.properties],optional:file:quickbite-backend/.env[.properties]
+
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: auth-service
+              uri: ${AUTH_SERVICE_URI}
+              predicates:
+                - Path=/api/v1/auth/**, /oauth2/**, /login/oauth2/**
+              filters:
+                - PreserveHostHeader=true
+
+            - id: restaurant-service
+              uri: lb://restaurant-service
+              predicates:
+                - Path=/api/v1/restaurants/**
+
+            - id: menu-service
+              uri: lb://menu-service
+              predicates:
+                - Path=/api/v1/menu/**
+
+            - id: cart-service
+              uri: lb://cart-service
+              predicates:
+                - Path=/api/v1/cart/**
+
+            - id: order-service
+              uri: ${ORDER_SERVICE_URI}
+              predicates:
+                - Path=/api/v1/orders/**
+
+            - id: review-service
+              uri: lb://review-service
+              predicates:
+                - Path=/api/v1/reviews/**
+                
+            - id: notification-service
+              uri: lb://notification-service
+              predicates:
+                - Path=/api/v1/notifications/**
+
+            - id: delivery-service
+              uri: ${DELIVERY_SERVICE_URI}
+              predicates:
+                - Path=/api/v1/delivery/**
+
+            # ── Payment Service ──────────────────
+            - id: payment-service
+              uri: lb://payment-service
+              predicates:
+                - Path=/api/v1/payments/**
+            # ──────────────────────────────────────
+
+          globalcors:
+            cors-configurations:
+              '[/**]':
+                allowedOriginPatterns:
+                  - ${GATEWAY_ALLOWED_ORIGIN_PATTERN}
+                allowedMethods:
+                  - GET
+                  - POST
+                  - PUT
+                  - DELETE
+                  - OPTIONS
+                allowedHeaders:
+                  - "*"
+                allowCredentials: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_DEFAULT_ZONE}
+    registry-fetch-interval-seconds: 5
+  instance:
+    prefer-ip-address: true
+    lease-renewal-interval-in-seconds: 5
+    lease-expiration-duration-in-seconds: 15
+
+jwt:
+  secret: ${JWT_SECRET}
+
+gateway:
+  public-routes:
+    - /api/v1/auth/register
+    - /api/v1/auth/login
+    - /api/v1/auth/forgot-password
+    - /api/v1/auth/reset-password
+    - /api/v1/restaurants
+    - /api/v1/menu/items
+    - /api/v1/menu/categories
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+    tagsSorter: alpha

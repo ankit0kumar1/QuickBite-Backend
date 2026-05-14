@@ -1,0 +1,6 @@
+projectKey=quickbite-api-gateway
+serverUrl=http://localhost:9000
+serverVersion=26.4.0.121862
+dashboardUrl=http://localhost:9000/dashboard?id=quickbite-api-gateway
+ceTaskId=2f6b10c1-b0f8-48d8-894d-6109f99080fd
+ceTaskUrl=http://localhost:9000/api/ce/task?id=2f6b10c1-b0f8-48d8-894d-6109f99080fd
