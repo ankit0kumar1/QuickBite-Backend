@@ -1,0 +1,6 @@
+projectKey=quickbite-delivery-service
+serverUrl=http://localhost:9000
+serverVersion=26.4.0.121862
+dashboardUrl=http://localhost:9000/dashboard?id=quickbite-delivery-service
+ceTaskId=32307ec3-69b1-4ecb-a3fb-4b8a772c4a8b
+ceTaskUrl=http://localhost:9000/api/ce/task?id=32307ec3-69b1-4ecb-a3fb-4b8a772c4a8b
