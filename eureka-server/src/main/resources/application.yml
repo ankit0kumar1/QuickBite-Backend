@@ -1,0 +1,20 @@
+# eureka-server/src/main/resources/application.yml
+
+server:
+  port: ${EUREKA_SERVER_PORT}
+
+spring:
+  config:
+    import: optional:file:.env[.properties],optional:file:../.env[.properties],optional:file:quickbite-backend/.env[.properties]
+
+  application:
+    name: eureka-server
+
+eureka:
+  client:
+    # Eureka server should NOT register itself
+    register-with-eureka: false
+    fetch-registry: false
+  
+  instance:
+    hostname: ${EUREKA_INSTANCE_HOSTNAME}
