@@ -1,0 +1,264 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: quickbite-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root@123
+    ports:
+      - "3307:3306"
+    volumes:
+      - quickbite_mysql_data:/var/lib/mysql
+      - ./docker/mysql/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$${MYSQL_ROOT_PASSWORD} --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    container_name: quickbite-rabbitmq
+    restart: unless-stopped
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  eureka-server:
+    build:
+      context: ./eureka-server
+    image: quickbite/eureka-server:local
+    container_name: quickbite-eureka-server
+    restart: unless-stopped
+    env_file:
+      - ./.env
+    environment:
+      EUREKA_INSTANCE_HOSTNAME: eureka-server
+    ports:
+      - "8761:8761"
+
+  auth-service:
+    build:
+      context: ./auth-service
+    image: quickbite/auth-service:local
+    container_name: quickbite-auth-service
+    restart: unless-stopped
+    env_file:
+      - ./.env
+    environment:
+      AUTH_DATASOURCE_URL: jdbc:mysql://mysql:3306/quickbite_auth?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      EUREKA_DEFAULT_ZONE: http://eureka-server:8761/eureka/
+    ports:
+      - "8081:8081"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+
+  restaurant-service:
+    build:
+      context: ./restaurant-service
+    image: quickbite/restaurant-service:local
+    container_name: quickbite-restaurant-service
+    restart: unless-stopped
+    env_file:
+      - ./.env
+    environment:
+      RESTAURANT_DATASOURCE_URL: jdbc:mysql://mysql:3306/quickbite_restaurant?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      EUREKA_DEFAULT_ZONE: http://eureka-server:8761/eureka/
+    ports:
+      - "8082:8082"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+
+  menu-service:
+    build:
+      context: ./menu-service
+    image: quickbite/menu-service:local
+    container_name: quickbite-menu-service
+    restart: unless-stopped
+    env_file:
+      - ./.env
+    environment:
+      MENU_DATASOURCE_URL: jdbc:mysql://mysql:3306/quickbite_menu?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      EUREKA_DEFAULT_ZONE: http://eureka-server:8761/eureka/
+    ports:
+      - "8083:8083"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+
+  cart-service:
+    build:
+      context: ./cart-service
+    image: quickbite/cart-service:local
+    container_name: quickbite-cart-service
+    restart: unless-stopped
+    env_file:
+      - ./.env
+    environment:
+      CART_DATASOURCE_URL: jdbc:mysql://mysql:3306/quickbite_cart?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      EUREKA_DEFAULT_ZONE: http://eureka-server:8761/eureka/
+    ports:
+      - "8084:8084"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+
+  order-service:
+    build:
+      context: ./order-service
+    image: quickbite/order-service:local
+    container_name: quickbite-order-service
+    restart: unless-stopped
+    env_file:
+      - ./.env
+    environment:
+      ORDER_DATASOURCE_URL: jdbc:mysql://mysql:3306/quickbite_orders?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      EUREKA_DEFAULT_ZONE: http://eureka-server:8761/eureka/
+      RABBITMQ_HOST: rabbitmq
+    ports:
+      - "8085:8085"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+
+  review-service:
+    build:
+      context: ./review-service
+    image: quickbite/review-service:local
+    container_name: quickbite-review-service
+    restart: unless-stopped
+    env_file:
+      - ./.env
+    environment:
+      REVIEW_DATASOURCE_URL: jdbc:mysql://mysql:3306/quickbite_reviews?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      EUREKA_DEFAULT_ZONE: http://eureka-server:8761/eureka/
+    ports:
+      - "8086:8086"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+
+  payment-service:
+    build:
+      context: ./payment-service
+    image: quickbite/payment-service:local
+    container_name: quickbite-payment-service
+    restart: unless-stopped
+    env_file:
+      - ./.env
+    environment:
+      PAYMENT_DATASOURCE_URL: jdbc:mysql://mysql:3306/quickbite_payments?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      EUREKA_DEFAULT_ZONE: http://eureka-server:8761/eureka/
+    ports:
+      - "8087:8087"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+
+  notification-service:
+    build:
+      context: ./notification-service
+    image: quickbite/notification-service:local
+    container_name: quickbite-notification-service
+    restart: unless-stopped
+    env_file:
+      - ./.env
+    environment:
+      NOTIFICATION_DATASOURCE_URL: jdbc:mysql://mysql:3306/quickbite_notification?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      EUREKA_DEFAULT_ZONE: http://eureka-server:8761/eureka/
+      RABBITMQ_HOST: rabbitmq
+    ports:
+      - "8088:8088"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+
+  delivery-service:
+    build:
+      context: ./delivery-service
+    image: quickbite/delivery-service:local
+    container_name: quickbite-delivery-service
+    restart: unless-stopped
+    env_file:
+      - ./.env
+    environment:
+      DELIVERY_DATASOURCE_URL: jdbc:mysql://mysql:3306/quickbite_delivery?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      EUREKA_DEFAULT_ZONE: http://eureka-server:8761/eureka/
+      RABBITMQ_HOST: rabbitmq
+    ports:
+      - "8089:8089"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+
+  api-gateway:
+    build:
+      context: ./api-gateway
+    image: quickbite/api-gateway:local
+    container_name: quickbite-api-gateway
+    restart: unless-stopped
+    env_file:
+      - ./.env
+    environment:
+      EUREKA_DEFAULT_ZONE: http://eureka-server:8761/eureka/
+      AUTH_SERVICE_URI: http://auth-service:8081
+      ORDER_SERVICE_URI: http://order-service:8085
+      DELIVERY_SERVICE_URI: http://delivery-service:8089
+    ports:
+      - "8080:8080"
+    depends_on:
+      eureka-server:
+        condition: service_started
+      auth-service:
+        condition: service_started
+      restaurant-service:
+        condition: service_started
+      menu-service:
+        condition: service_started
+      cart-service:
+        condition: service_started
+      order-service:
+        condition: service_started
+      review-service:
+        condition: service_started
+      payment-service:
+        condition: service_started
+      notification-service:
+        condition: service_started
+      delivery-service:
+        condition: service_started
+
+volumes:
+  quickbite_mysql_data:
